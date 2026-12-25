@@ -3,11 +3,19 @@
 **Principal Solution Architect · Forward Deployed Engineer**  
 Amsterdam · [LinkedIn](https://www.linkedin.com/in/muthukumar-vijayakumar-48435b76/)
 
-I design and build enterprise integration, payment and event-streaming platforms using Azure, C# and Python. My current focus is building AI agents that can trace their answers back to source data.
+I design and build enterprise integration, payment and event-streaming platforms using Azure, C# and Python. I’m exploring how AI agents can work together and trace their answers back to source data.
+
+## Agent-to-agent communication in multi-agent systems
+
+How can one agent delegate an investigation and still verify the answer? Here’s a proposed extension to my read-only payment demo using synthetic data.
+
+1. **Delegate the task.** A **LangChain** coordinator sends a case reference and a question to a **CrewAI** investigation team over the [Agent2Agent (A2A) protocol](https://a2a-protocol.org/latest/topics/a2a-and-mcp/). **LangGraph** tracks the task and its status.
+2. **Gather and check evidence.** One agent calls the payment tools through the **Model Context Protocol (MCP)**. A second agent checks the proposed explanation against the source XML.
+3. **Return the result.** The team sends the rejection code and supporting field references back over A2A. If the messages don’t match or evidence is missing, the coordinator pauses the workflow for human review.
 
 ## How can an AI agent explain a rejected payment?
 
-For [ISO 20022 Payment Investigation](https://github.com/Muthukumar123/iso20022-payment-evidence-investigation-mcp), I built a read-only Python server using the Model Context Protocol (MCP) so an agent can trace its answer back to the original payment messages.
+For [ISO 20022 Payment Investigation](https://github.com/Muthukumar123/iso20022-payment-evidence-investigation-mcp), I built a read-only Python MCP server so an agent can trace its answer back to the original payment messages.
 
 In the [synthetic example](https://github.com/Muthukumar123/iso20022-payment-evidence-investigation-mcp/blob/main/docs/ISO20022_MCP_Happy_Path_Complete_Flow.md), the server matches a payment instruction (`pacs.008`) to its status report (`pacs.002`) using exact identifiers. The report gives `AC04` (closed account) as the reason for rejection. The agent can point to the exact XML fields that support its answer. An operator still needs to verify the account details before any retry.
 
