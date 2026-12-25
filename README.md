@@ -1,60 +1,43 @@
 # Muthukumar Vijayakumar
 
-**Principal Solution Architect · Forward Deployed Engineer (hands-on)** · 20 years in banking, insurance and financial services · Amsterdam
+**Principal Solution Architect · Forward Deployed Engineer**  
+Amsterdam · [LinkedIn](https://www.linkedin.com/in/muthukumar-vijayakumar-48435b76/)
 
-I embed with client teams, work out what they actually need, and build it through to production.
-I design payment, integration and event-streaming platforms for regulated banks, and I still write
-the critical code myself (C#/.NET, Python, Azure, DevSecOps). My current focus is making AI agents
-safe, governed and reliable in regulated financial systems.
+I design payment and event-streaming platforms and write production code in C# and Python alongside client teams. I’ve spent 20 years in banking, insurance and financial services. Today I focus on building AI agents whose answers banking teams can verify.
 
-At a pan-European digital bank in Luxembourg I lead the architecture and engineering of the enterprise
-integration platform: 8 business domains onboarded, ~60% shorter integration lead time for a new domain,
-~100,000 transactions a day.
+At a pan-European digital bank in Luxembourg, I lead architecture and engineering for the enterprise integration platform. We’ve onboarded **8 business domains** and cut the time to integrate a new domain by **about 60%**. The platform handles **around 100,000 transactions a day**.
 
-## Projects
+## How can an AI agent explain a rejected payment?
 
-### AI and agents for regulated finance
-- **[iso20022-payment-evidence-investigation-mcp](https://github.com/Muthukumar123/iso20022-payment-evidence-investigation-mcp)**:
-  read-only Python MCP server with six tools to parse, validate, explain and investigate ISO 20022
-  `pacs.008` / `pacs.002` payments. Free text is treated as untrusted input (prompt-injection and XXE
-  defences); includes a pytest suite and an evaluation task set for banking agents.
-- **[reg-nav-mvp](https://github.com/Muthukumar123/reg-nav-mvp)**:
-  Regulation Navigator, a RAG system for GDPR, PSD2, AML and MiFID II questions, with grounded
-  answers, citations and hallucination controls (FastAPI, Azure OpenAI, Azure AI Search).
-- **[BCS-ONEPlatform](https://github.com/Muthukumar123/BCS-ONEPlatform)**:
-  governed, multi-tenant AI + MCP integration platform pilot (Entra ID, OPA policy, LangGraph
-  orchestration, MCP capabilities, Azure OpenAI). Business data in the pilot is synthetic.
+For [ISO 20022 Payment Investigation](https://github.com/Muthukumar123/iso20022-payment-evidence-investigation-mcp), I built a read-only Python server using the Model Context Protocol (MCP) so an agent can trace its answer back to the original payment messages.
 
-### Azure and event-driven engineering
-- **[document-upload-processing](https://github.com/Muthukumar123/document-upload-processing)**:
-  event-driven Azure document ingestion (Functions, Service Bus, Azure SQL, Bicep, OIDC CI/CD).
-  Benchmarked at 150 documents / 22,950 cases in ~43 s with zero failures.
-- **[apache-pulsar-e2e-PoC](https://github.com/Muthukumar123/apache-pulsar-e2e-PoC)**:
-  visual lab comparing how Apache Pulsar shared subscriptions and Azure Event Hubs consumer groups
-  distribute work.
-- **[WebFormsDocumentViewer](https://github.com/Muthukumar123/WebFormsDocumentViewer)**:
-  migration of an open-source ASP.NET WebForms control to .NET 8 / ASP.NET Core, with migration plan,
-  tests and architecture documentation, plus a security review that found and fixed a stored XSS issue.
+In the [worked example](https://github.com/Muthukumar123/iso20022-payment-evidence-investigation-mcp/blob/main/docs/ISO20022_MCP_Happy_Path_Complete_Flow.md), the server matches a payment instruction (`pacs.008`) to its status report (`pacs.002`) using exact identifiers. The report gives `AC04` (closed account) as the reason for rejection. The agent can point to the XML fields where the bank reported that reason. An operator still needs to verify the account details before any retry.
 
-### In progress
-- **[Project-Badri](https://github.com/Muthukumar123/Project-Badri)**:
-  Badri TradeFlow, an early .NET 10 / React starter for a distribution SaaS. Local development
-  scaffold only, not a production product.
+The demo runs locally with synthetic messages. It cannot change or send a payment.
 
-## Tools and skills
+[Solution architecture](https://github.com/Muthukumar123/iso20022-payment-evidence-investigation-mcp/blob/main/docs/ISO20022_MCP_Solution_Architecture.md) · [Integration test](https://github.com/Muthukumar123/iso20022-payment-evidence-investigation-mcp/blob/main/tests/test_mcp_integration.py)
 
-| Area | Stack |
-|---|---|
-| AI and agents | Azure OpenAI, RAG, MCP, LangGraph, evaluation and guardrails, human-in-the-loop controls |
-| Languages | C#/.NET (2.0 to 8+), Python, TypeScript/React, SQL |
-| Azure | Functions, Container Apps, Service Bus, Event Hubs, Cosmos DB, Azure SQL, Blob Storage, AI Search, Key Vault, Application Insights |
-| Integration | Dapr, CloudEvents, Schema Registry, API Management, Camunda 8, Apache Pulsar |
-| Architecture | TOGAF 10, BIAN, DDD, CQRS, event sourcing, ADRs, reference architectures |
-| Delivery and security | Azure DevOps, GitHub Actions, Bicep, Terraform, Entra ID, OAuth 2.0 / OIDC, threat modelling |
+## More projects
 
-**Certifications:** TOGAF 10 · Microsoft Certified: Azure DevOps Engineer Expert (AZ-400) · Applied Agentic AI (in progress)
+| Project | What to explore |
+| --- | --- |
+| [Regulation Navigator](https://github.com/Muthukumar123/reg-nav-mvp) | A FastAPI service that retrieves relevant passages and uses Azure OpenAI to answer GDPR, PSD2, AML and MiFID II questions with citations. |
+| [BCS ONE Platform](https://github.com/Muthukumar123/BCS-ONEPlatform) | A multi-tenant pilot that uses Entra ID and Open Policy Agent to control which HR and payroll records an AI agent can access. The records are synthetic. |
+| [Azure document processing](https://github.com/Muthukumar123/document-upload-processing) | An event-driven pipeline using Azure Functions, Service Bus and Azure SQL. A test run processed 150 synthetic spreadsheets into 22,950 cases in 42.96 seconds with zero failed documents. |
+| [Pulsar vs Azure Event Hubs](https://github.com/Muthukumar123/apache-pulsar-e2e-PoC) | A visual lab showing why a third consumer sits idle with two Event Hubs partitions and how a Pulsar shared subscription distributes work across all three. |
+| [WebForms Document Viewer](https://github.com/Muthukumar123/WebFormsDocumentViewer) | My migration of an open-source WebForms control to ASP.NET Core on .NET 8, including the fix for a stored XSS vulnerability in the email converter. |
+| [Badri TradeFlow](https://github.com/Muthukumar123/Project-Badri) | A working React and ASP.NET Core MVP for traders to track receivables, record payments and review invoices. Runs locally with role-based access. |
 
-## Focus areas
-Agentic AI in BFSI · Evals and guardrails · Payments (ISO 20022, PSD2) · Event-driven architecture · Azure
+## Technical toolkit
 
-📫 [LinkedIn](https://www.linkedin.com/in/muthukumar-vijayakumar-48435b76/)
+| Area | Technologies and practices |
+| --- | --- |
+| Languages and frameworks | C#, .NET, Python, TypeScript, React, SQL |
+| AI and agents | Azure OpenAI, Azure AI Search, RAG, MCP, LangGraph, agent evaluations, human review |
+| Azure | Functions, Container Apps, Service Bus, Event Hubs, Cosmos DB, Azure SQL, Blob Storage, Key Vault, Application Insights |
+| Integration | API Management, Dapr, CloudEvents, Schema Registry, Camunda 8, Apache Pulsar |
+| Architecture | TOGAF 10, BIAN, domain-driven design, CQRS, event sourcing, architecture decision records |
+| Delivery and security | Azure DevOps, GitHub Actions, Bicep, Terraform, Entra ID, OAuth 2.0, OpenID Connect, threat modelling |
+
+**Certifications** · TOGAF 10 · Microsoft Certified: Azure DevOps Engineer Expert (AZ-400)  
+**In progress** · Applied Agentic AI
