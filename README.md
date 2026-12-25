@@ -3,9 +3,9 @@
 **Principal Solution Architect · Forward Deployed Engineer**  
 Amsterdam · [LinkedIn](https://www.linkedin.com/in/muthukumar-vijayakumar-48435b76/)
 
-I design payment and event-streaming platforms and write production code in C# and Python alongside client teams. I’ve spent 20 years in banking, insurance and financial services. Today I focus on building AI agents whose answers banking teams can verify.
+I lead architecture and engineering for the enterprise integration platform at a pan-European digital bank in Luxembourg. I work alongside client teams to design payment and event-streaming platforms and write production code in C# and Python.
 
-At a pan-European digital bank in Luxembourg, I lead architecture and engineering for the enterprise integration platform. We’ve onboarded **8 business domains** and cut the time to integrate a new domain by **about 60%**. The platform handles **around 100,000 transactions a day**.
+My current focus is building AI agents whose answers banking teams can verify.
 
 ## How can an AI agent explain a rejected payment?
 
